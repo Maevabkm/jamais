@@ -192,6 +192,14 @@ a{color:inherit;text-decoration:none}
  .ir{padding:min(1.9vh,22px) 0}
  .ir .nm{font-size:min(3.4vw,5.4vh)}
  .case{padding-top:0}
+ .slc{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(28px,3.5vw,64px);align-items:center;padding-left:var(--pad);padding-right:var(--pad)}
+ .slc .ct .ch,.slc .ct .fiche{padding-left:0;padding-right:0}
+ .slc .ch h3{font-size:min(7vw,13vh)}
+ .slc .fiche{grid-template-columns:1fr;gap:min(2.4vh,24px);padding-top:min(5vh,48px)}
+ .slc .fiche p{font-size:min(1.35vw,2.3vh);max-width:40ch}
+ .slc .hero{padding:0;margin:0}
+ .slc .hero{display:flex;justify-content:flex-end}
+ .slc .hero .t{width:100%;max-width:calc((100svh - 150px)*var(--r));aspect-ratio:var(--r);height:auto}
  .ch h3{font-size:min(12vw,21vh)}
  .fiche{padding-bottom:0;padding-top:min(9vh,90px)}
  .seq{gap:0}
@@ -220,6 +228,15 @@ a{color:inherit;text-decoration:none}
  .how{padding-top:min(6vh,60px)}
  .cta{margin-top:0}
 }
+
+/* planches */
+.b.pl{display:flex;flex-direction:column;align-items:center;gap:var(--g2);padding-left:var(--pad);padding-right:var(--pad)}
+.pr{display:flex;gap:var(--g2);justify-content:center}
+.b.pl .t{flex:none;margin:0}
+.b.pl .t img,.b.pl .t video{width:100%;height:100%;object-fit:cover;display:block}
+.slc .hero{padding:0 var(--pad);margin-top:clamp(28px,4vh,48px)}
+.slc .hero .t{width:100%;aspect-ratio:var(--r)}
+.slc .hero img,.slc .hero video{width:100%;height:100%;object-fit:cover;display:block}
 /* mobile */
 @media (max-width:760px){
  :root{--sp:clamp(28px,5vh,52px)}
@@ -292,6 +309,7 @@ a{color:inherit;text-decoration:none}
 
 <article class="case" id="baud">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">Maison Baud</h3>
   <p class="sec">Hôtel-restaurant à Bonne</p>
@@ -302,10 +320,13 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Identité, charte, supports imprimés, campagne d’affichage, nouveau site, réseaux sociaux et newsletters.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t" style="--r:1.3544" data-z><img src="i/baud-1.webp" width="1800" height="1329" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b wide sl rv"><figure class="t" style="--r:1.3596" data-z><img src="i/baud-2.webp" width="2000" height="1471" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b pair sl stk rv" style="--sr:2.7211;--n:2"><figure class="t" style="--r:1.3605" data-z><img src="i/baud-3.webp" width="1600" height="1176" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3605" data-z><img src="i/baud-4.webp" width="1600" height="1176" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b say sl"><p class="rv">De la carte jusqu’aux affiches, on reconnaît la maison avant de lire son nom.</p></div><div class="b center sl rv" style="--w:46%"><figure class="t" style="--r:0.8950" data-z><img src="i/baud-door.webp" width="827" height="924" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b pair sl rv" style="--sr:1.7605;--n:2"><figure class="t" style="--r:1.0870" data-z><img src="i/baud-5.webp" width="1800" height="1656" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.6736" data-z><img src="i/baud-11.webp" width="1300" height="1930" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b right sl rv" style="--w:72%"><figure class="t" style="--r:1.3503" data-z><img src="i/baud-8.webp" width="1800" height="1333" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b pair sl rv" style="--sr:2.0000;--n:2"><figure class="t" style="--r:1.0000" data-z><img src="i/baud-6.webp" width="1254" height="1254" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/baud-7.webp" width="1254" height="1254" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="b left sl rv" style="--w:58%"><figure class="t" style="--r:1.2145" data-z><img src="i/baud-9.webp" width="1008" height="830" alt="Maison Baud" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t" style="--r:1.3544" data-z><img src="i/baud-1.webp" width="1800" height="1329" alt="Maison Baud" loading="lazy" decoding="async"></figure></div>
+ </div>
+ <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3596" data-z><img src="i/baud-2.webp" width="2000" height="1471" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.8950" data-z><img src="i/baud-door.webp" width="827" height="924" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.6736" data-z><img src="i/baud-11.webp" width="1300" height="1930" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.3605" data-z><img src="i/baud-3.webp" width="1600" height="1176" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3605" data-z><img src="i/baud-4.webp" width="1600" height="1176" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0870" data-z><img src="i/baud-5.webp" width="1800" height="1656" alt="Maison Baud" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3503" data-z><img src="i/baud-8.webp" width="1800" height="1333" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.2145" data-z><img src="i/baud-9.webp" width="1008" height="830" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.0000" data-z><img src="i/baud-6.webp" width="1254" height="1254" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/baud-7.webp" width="1254" height="1254" alt="Maison Baud" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 <article class="case" id="tambe">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">També</h3>
   <p class="sec">Carrelage, mobilier, façonnage</p>
@@ -316,10 +337,13 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Stratégie de marque, identité, papeterie, édition, textile, motif et signalétique.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t" style="--r:1.5000" data-z><img src="i/tambe-1.webp" width="2400" height="1600" alt="També" loading="lazy" decoding="async"></figure></div><div class="b center sl rv" style="--w:60%"><figure class="t" style="--r:1.3333" data-z><img src="i/tambe-2.webp" width="1400" height="1050" alt="També" loading="lazy" decoding="async"></figure></div><div class="b full sl rv"><figure class="t" style="--r:1.5484" data-z><img src="i/tb-pat.webp" width="2400" height="1550" alt="També" loading="lazy" decoding="async"></figure></div><div class="b pair sl stk rv" style="--sr:2.5596;--n:2"><figure class="t" style="--r:1.2262" data-z><img src="i/tambe-3.webp" width="2000" height="1631" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3333" data-z><img src="i/tambe-4.webp" width="2000" height="1500" alt="També" loading="lazy" decoding="async"></figure></div><div class="b say sl"><p class="rv">Un seul nom pour trois métiers. Et enfin une image à la hauteur du savoir-faire.</p></div><div class="b pair sl stk rv" style="--sr:2.4840;--n:2"><figure class="t" style="--r:1.7769" data-z><img src="i/tambe-6.webp" width="1800" height="1013" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7071" data-z><img src="i/tambe-shop.webp" width="990" height="1400" alt="També" loading="lazy" decoding="async"></figure></div><div class="b right sl rv" style="--w:66%"><figure class="t" style="--r:1.5480" data-z><img src="i/tb-patc.webp" width="2000" height="1292" alt="També" loading="lazy" decoding="async"></figure></div><div class="b pair sl stk rv" style="--sr:2.8640;--n:2"><figure class="t" style="--r:1.3636" data-z><img src="i/tambe-8.webp" width="1800" height="1320" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5004" data-z><img src="i/tambe-7.webp" width="2000" height="1333" alt="També" loading="lazy" decoding="async"></figure></div><div class="b full sl rv"><figure class="t" style="--r:1.5000" data-z><img src="i/tambe-9.webp" width="2400" height="1600" alt="També" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t" style="--r:1.5000" data-z><img src="i/tambe-1.webp" width="2400" height="1600" alt="També" loading="lazy" decoding="async"></figure></div>
+ </div>
+ <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3333" data-z><img src="i/tambe-2.webp" width="1400" height="1050" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5484" data-z><img src="i/tb-pat.webp" width="2400" height="1550" alt="També" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.2262" data-z><img src="i/tambe-3.webp" width="2000" height="1631" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3333" data-z><img src="i/tambe-4.webp" width="2000" height="1500" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7071" data-z><img src="i/tambe-shop.webp" width="990" height="1400" alt="També" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7769" data-z><img src="i/tambe-6.webp" width="1800" height="1013" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3636" data-z><img src="i/tambe-8.webp" width="1800" height="1320" alt="També" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.5004" data-z><img src="i/tambe-7.webp" width="2000" height="1333" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5000" data-z><img src="i/tambe-9.webp" width="2400" height="1600" alt="També" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 <article class="case" id="maziclo">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">Maziclo</h3>
   <p class="sec">Marque de vêtements, Paris</p>
@@ -330,7 +354,9 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Identité, packaging, papeterie, lookbook, campagne et vidéo.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t" style="--r:1.4972" data-z><img src="i/mz-camp.webp" width="2400" height="1603" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b pair sl rv" style="--sr:1.2292;--n:2"><figure class="t v" style="--r:0.5625"><video data-src="m/maziclo.mp4" poster="i/maziclo-p.webp" muted loop playsinline preload="none" aria-label="Maziclo"></video></figure><figure class="t" style="--r:0.6667" data-z><img src="i/mz-purple.webp" width="1300" height="1950" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b full sl rv"><figure class="t" style="--r:1.3333" data-z><img src="i/mz-c1.webp" width="1800" height="1350" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b pair sl rv" style="--sr:1.5001;--n:2"><figure class="t" style="--r:0.7501" data-z><img src="i/mz-1.webp" width="1600" height="2133" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7500" data-z><img src="i/mz-2.webp" width="900" height="1200" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b say sl"><p class="rv">Du logo au sachet d’envoi, une seule attitude.</p></div><div class="b full sl rv"><figure class="t" style="--r:1.4320" data-z><img src="i/mz-boxes.webp" width="2400" height="1676" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b pair sl rv" style="--sr:2.1161;--n:2"><figure class="t" style="--r:0.6875" data-z><img src="i/mz-c4.webp" width="1100" height="1600" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.4286" data-z><img src="i/mz-c5.webp" width="1800" height="1260" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b center sl rv" style="--w:52%"><figure class="t" style="--r:1.1852" data-z><img src="i/mz-hoodie.webp" width="1600" height="1350" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b right sl rv" style="--w:70%"><figure class="t" style="--r:1.6250" data-z><img src="i/mz-c3.webp" width="1300" height="800" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b pair sl stk rv" style="--sr:2.8270;--n:2"><figure class="t" style="--r:1.3333" data-z><img src="i/mz-c2.webp" width="1800" height="1350" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.4937" data-z><img src="i/mz-env.webp" width="1900" height="1272" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="b left sl rv" style="--w:56%"><figure class="t" style="--r:1.3333" data-z><img src="i/mz-book.webp" width="1300" height="975" alt="Maziclo" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t" style="--r:1.4972" data-z><img src="i/mz-camp.webp" width="2400" height="1603" alt="Maziclo" loading="lazy" decoding="async"></figure></div>
+ </div>
+ <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t v" style="--r:0.5625"><video data-src="m/maziclo.mp4" poster="i/maziclo-p.webp" muted loop playsinline preload="none" aria-label="Maziclo"></video></figure><figure class="t" style="--r:0.7501" data-z><img src="i/mz-1.webp" width="1600" height="2133" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7500" data-z><img src="i/mz-2.webp" width="900" height="1200" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.6667" data-z><img src="i/mz-purple.webp" width="1300" height="1950" alt="Maziclo" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3333" data-z><img src="i/mz-c1.webp" width="1800" height="1350" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.4320" data-z><img src="i/mz-boxes.webp" width="2400" height="1676" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:0.6875" data-z><img src="i/mz-c4.webp" width="1100" height="1600" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.1852" data-z><img src="i/mz-hoodie.webp" width="1600" height="1350" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.4286" data-z><img src="i/mz-c5.webp" width="1800" height="1260" alt="Maziclo" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.6250" data-z><img src="i/mz-c3.webp" width="1300" height="800" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3333" data-z><img src="i/mz-c2.webp" width="1800" height="1350" alt="Maziclo" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.4937" data-z><img src="i/mz-env.webp" width="1900" height="1272" alt="Maziclo" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3333" data-z><img src="i/mz-book.webp" width="1300" height="975" alt="Maziclo" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 
 <section class="inter">
@@ -348,6 +374,7 @@ a{color:inherit;text-decoration:none}
 
 <article class="case" id="suspended">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">Suspended by Breitling</h3>
   <p class="sec">Proposition d’expérience pour Breitling</p>
@@ -358,10 +385,13 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Identité, logo animé, univers 3D, film, invitation, signalétique et campagne d’affichage.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t" style="--r:1.7821" data-z><img src="i/sp-1.webp" width="1914" height="1074" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="b full sl rv"><figure class="t v a" style="--r:1.7778"><video data-src="m/sp-film-0.mp4,m/sp-film-1.mp4" poster="i/sp-film-p.webp" muted loop playsinline preload="none" aria-label="Suspended by Breitling"></video><span class="snd">Son</span></figure></div><div class="b pair sl stk rv" style="--sr:3.5662;--n:2"><figure class="t" style="--r:1.7778" data-z><img src="i/sp-2.webp" width="1920" height="1080" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7884" data-z><img src="i/sp-bed.webp" width="2400" height="1342" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="b say sl"><p class="rv">Enter the moment, exit time.</p></div><div class="b center sl rv" style="--w:74%"><figure class="t" style="--r:1.7791" data-z><img src="i/sp-map.webp" width="2400" height="1349" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="b pair sl stk rv" style="--sr:2.6155;--n:2"><figure class="t" style="--r:1.7647" data-z><img src="i/sp-inv.webp" width="1920" height="1088" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.8508" data-z><img src="i/sp-fin.webp" width="1528" height="1796" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="b full sl rv"><figure class="t" style="--r:1.7778" data-z><img src="i/sp-3.webp" width="1600" height="900" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="b right sl rv" style="--w:56%"><figure class="t" style="--r:1.7825" data-z><img src="i/sp-flower.webp" width="2000" height="1122" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t" style="--r:1.7821" data-z><img src="i/sp-1.webp" width="1914" height="1074" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div>
+ </div>
+ <div class="seq"><div class="b full sl rv"><figure class="t v a" style="--r:1.7778"><video data-src="m/sp-film-0.mp4,m/sp-film-1.mp4" poster="i/sp-film-p.webp" muted loop playsinline preload="none" aria-label="Suspended by Breitling"></video><span class="snd">Son</span></figure></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7778" data-z><img src="i/sp-2.webp" width="1920" height="1080" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7884" data-z><img src="i/sp-bed.webp" width="2400" height="1342" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.7791" data-z><img src="i/sp-map.webp" width="2400" height="1349" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7647" data-z><img src="i/sp-inv.webp" width="1920" height="1088" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.8508" data-z><img src="i/sp-fin.webp" width="1528" height="1796" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7778" data-z><img src="i/sp-3.webp" width="1600" height="900" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7825" data-z><img src="i/sp-flower.webp" width="2000" height="1122" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 <article class="case" id="supernova">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">Supernova</h3>
   <p class="sec">Société de production de films</p>
@@ -372,10 +402,13 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Logo, mini charte, typographie, couleurs, déclinaisons et règles d’usage.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t" style="--r:1.5024" data-z><img src="i/sn-1.webp" width="1597" height="1063" alt="Supernova" loading="lazy" decoding="async"></figure></div><div class="b center sl rv" style="--w:70%"><figure class="t" style="--r:1.7582" data-z><img src="i/sn-2.webp" width="1992" height="1133" alt="Supernova" loading="lazy" decoding="async"></figure></div><div class="b wide sl rv"><figure class="t" style="--r:1.6736" data-z><img src="i/sn-3.webp" width="2000" height="1195" alt="Supernova" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t" style="--r:1.5024" data-z><img src="i/sn-1.webp" width="1597" height="1063" alt="Supernova" loading="lazy" decoding="async"></figure></div>
+ </div>
+ <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7582" data-z><img src="i/sn-2.webp" width="1992" height="1133" alt="Supernova" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.6736" data-z><img src="i/sn-3.webp" width="2000" height="1195" alt="Supernova" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 <article class="case" id="kaiwo">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">Kaiwo Studio</h3>
   <p class="sec">Production et location de matériel audio</p>
@@ -386,10 +419,13 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Identité, motion, affiches, packaging, shooting et vidéos pour les réseaux.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t v" style="--r:1.7778"><video data-src="m/kaiwo.mp4" poster="i/kaiwo-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure></div><div class="b trio sl rv" style="--sr:1.6875;--n:3"><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r1.mp4" poster="i/kw-r1-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r2.mp4" poster="i/kw-r2-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r3.mp4" poster="i/kw-r3-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure></div><div class="b pair sl rv" style="--sr:1.5500;--n:2"><figure class="t" style="--r:0.8000" data-z><img src="i/kw-1.webp" width="1080" height="1350" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7500" data-z><img src="i/kw-speed.webp" width="1200" height="1600" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div><div class="b wide sl rv"><figure class="t" style="--r:1.4985" data-z><img src="i/kw-2.webp" width="1500" height="1001" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div><div class="b pair sl stk rv" style="--sr:3.2773;--n:2"><figure class="t" style="--r:1.7773" data-z><img src="i/kw-sono.webp" width="1500" height="844" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5000" data-z><img src="i/kw-hand.webp" width="1500" height="1000" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t v" style="--r:1.7778"><video data-src="m/kaiwo.mp4" poster="i/kaiwo-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure></div>
+ </div>
+ <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r1.mp4" poster="i/kw-r1-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r2.mp4" poster="i/kw-r2-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r3.mp4" poster="i/kw-r3-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:0.8000" data-z><img src="i/kw-1.webp" width="1080" height="1350" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7500" data-z><img src="i/kw-speed.webp" width="1200" height="1600" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.4985" data-z><img src="i/kw-2.webp" width="1500" height="1001" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.7773" data-z><img src="i/kw-sono.webp" width="1500" height="844" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5000" data-z><img src="i/kw-hand.webp" width="1500" height="1000" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 <article class="case" id="hyracing">
  <div class="slc sl">
+ <div class="ct">
  <header class="ch rv">
   <h3 class="th">Hyracing</h3>
   <p class="sec">Écurie de voitures de collection</p>
@@ -400,7 +436,9 @@ a{color:inherit;text-decoration:none}
   <div><span>Ce qu’on a fait</span><p>Identité, premier site web, livrées, illustrations des voitures, visuels 3D et campagne.</p></div>
  </div>
  </div>
- <div class="seq"><div class="b full sl rv"><figure class="t" style="--r:2.0000" data-z><img src="i/hy-1.webp" width="1600" height="800" alt="Hyracing" loading="lazy" decoding="async"></figure></div><div class="b wide sl rv"><figure class="t" style="--r:1.6296" data-z><img src="i/hy-ad.webp" width="1760" height="1080" alt="Hyracing" loading="lazy" decoding="async"></figure></div><div class="b quad sl rv" style="--sr:4.0000;--n:4"><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il1.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il2.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il3.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il4.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure></div></div>
+ <div class="hero rv"><figure class="t" style="--r:2.0000" data-z><img src="i/hy-1.webp" width="1600" height="800" alt="Hyracing" loading="lazy" decoding="async"></figure></div>
+ </div>
+ <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.6296" data-z><img src="i/hy-ad.webp" width="1760" height="1080" alt="Hyracing" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il1.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il2.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il3.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il4.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 
 <section class="sl slo"><div class="sh" id="offres"><h2 class="th rv">Ce que ça coûte <img src="a/star-o.svg" alt=""></h2></div>
@@ -457,6 +495,9 @@ function loadV(v){if(v.dataset.l)return;v.dataset.l=1;var p=v.dataset.src.split(
 var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.dataset.vis=1;loadV(v);if(v.src)v.play().catch(function(){})}else{v.dataset.vis='';v.pause()}})},{rootMargin:'300px 0px'});
 document.addEventListener('click',function(e){var f=e.target.closest('.t.v.a');if(!f)return;var v=f.querySelector('video');v.muted=!v.muted;f.classList.toggle('on',!v.muted);if(!v.muted){document.querySelectorAll('.t.v video').forEach(function(o){if(o!==v){o.muted=true;o.parentNode.classList.remove('on')}})}});
 document.querySelectorAll('video[data-src]').forEach(function(v){vo.observe(v)});
+/* planches justifiées */
+function lay(){var slide=matchMedia('(min-width:900px) and (orientation:landscape)').matches;[].forEach.call(document.querySelectorAll('.b.pl'),function(pl){var cs=getComputedStyle(pl),g=parseFloat(cs.rowGap)||0,W=pl.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=slide?innerHeight-150:1e9,rows=[].slice.call(pl.querySelectorAll('.pr')),hs=[],sum=0;rows.forEach(function(r){var f=[].slice.call(r.children),sr=0;f.forEach(function(x){sr+=parseFloat(x.style.getPropertyValue('--r'))});var h=(W-g*(f.length-1))/sr;hs.push(h);sum+=h});var k=Math.min(1,(H-g*(rows.length-1))/sum);rows.forEach(function(r,i){[].forEach.call(r.children,function(x){var h=hs[i]*k;x.style.height=h+'px';x.style.width=h*parseFloat(x.style.getPropertyValue('--r'))+'px'})})})}
+lay();addEventListener('resize',lay);
 /* navigation slide par slide */
 addEventListener('keydown',function(e){if(document.getElementById('zm').classList.contains('on'))return;var k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;if(!d)return;e.preventDefault();var s=[].slice.call(document.querySelectorAll('.sl')),y=scrollY,i;if(d>0){for(i=0;i<s.length;i++){if(s[i].getBoundingClientRect().top>8){break}}}else{for(i=s.length-1;i>=0;i--){if(s[i].getBoundingClientRect().top<-8)break}}if(s[i])s[i].scrollIntoView({behavior:'smooth'})});
 /* zoom */
