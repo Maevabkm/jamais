@@ -65,14 +65,14 @@ a{color:inherit;text-decoration:none}
 .reel.on .cap{display:none}
 /* titres de section */
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:clamp(150px,26vh,320px) var(--pad) clamp(28px,4vh,48px);border-bottom:1px solid var(--lineD);margin:0 var(--pad);padding-left:0;padding-right:0}
-.sh h2{font-size:clamp(64px,11vw,200px)}
+.sh h2{font-size:clamp(52px,7vw,120px)}
 .sh h2 img{display:inline-block;width:.36em;height:.36em;vertical-align:top}
 .sh .c{font-size:clamp(44px,6vw,110px);color:var(--mut)}
 /* index */
 .idx{margin:0 var(--pad)}
 .ir{position:relative;display:grid;grid-template-columns:clamp(46px,6vw,110px) 1fr auto;align-items:baseline;gap:clamp(12px,2vw,30px);padding:clamp(20px,2.8vw,38px) 0;border-bottom:1px solid var(--lineD);transition:color .3s}
-.ir .n{font-size:clamp(28px,3vw,52px);color:var(--mut)}
-.ir .nm{font-size:clamp(26px,3.4vw,60px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.ir .n{font-size:clamp(20px,1.8vw,30px);color:var(--mut)}
+.ir .nm{font-size:clamp(22px,2.4vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
 .ir .sc{color:var(--mut);text-align:right;font-size:clamp(14px,1.1vw,18px)}
 .ir .thumb{position:absolute;right:28%;top:50%;width:clamp(160px,18vw,300px);height:auto;transform:translateY(-50%) scale(.92);opacity:0;pointer-events:none;transition:opacity .35s,transform .5s var(--out);z-index:3;border-radius:2px}
 @media (hover:hover){.ir:hover{color:var(--o)}.ir:hover .thumb{opacity:1;transform:translateY(-50%) scale(1)}}
@@ -122,26 +122,26 @@ a{color:inherit;text-decoration:none}
 .off{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,120px);padding:clamp(60px,9vh,110px) var(--pad) 0}
 .off h4{font-size:clamp(17px,1.5vw,24px);font-weight:400;color:var(--mut);padding-bottom:clamp(14px,2vh,22px);border-bottom:1px solid var(--lineD)}
 .of{display:grid;grid-template-columns:1fr auto;column-gap:20px;padding:clamp(18px,2.6vh,30px) 0;border-bottom:1px solid var(--lineD)}
-.of .nm{font-size:clamp(40px,4.6vw,84px)}
-.of .pr{font-size:clamp(40px,4.6vw,84px);text-align:right;white-space:nowrap}
+.of .nm{font-size:clamp(30px,2.8vw,48px)}
+.of .pr{font-size:clamp(30px,2.8vw,48px);text-align:right;white-space:nowrap}
 .of .pr small{font:300 clamp(15px,1.1vw,18px)/1 Ubuntu;text-transform:none;color:var(--mut);margin-right:.35em;vertical-align:.35em}
 .of p{grid-column:1/-1;color:var(--mut);margin-top:.5em;max-width:42ch;font-size:clamp(15px,1.1vw,18px)}
 .ht{padding:clamp(22px,3vh,34px) var(--pad) 0;color:var(--mut);font-size:clamp(15px,1.1vw,18px)}
 /* méthode */
 .how{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,44px);padding:clamp(60px,9vh,110px) var(--pad) 0}
 .how div{border-top:1px solid var(--g);padding-top:clamp(16px,2.4vh,26px)}
-.how .th{font-size:clamp(64px,7vw,130px);display:block;color:var(--o)}
-.how b{display:block;font-weight:300;font-size:clamp(22px,2vw,34px);line-height:1.12;margin:.5em 0 .45em;letter-spacing:-.015em}
+.how .th{font-size:clamp(44px,4.2vw,76px);display:block;color:var(--o)}
+.how b{display:block;font-weight:300;font-size:clamp(20px,1.6vw,28px);line-height:1.12;margin:.5em 0 .45em;letter-spacing:-.015em}
 .how p{color:var(--mut);font-size:clamp(15px,1.1vw,18px);max-width:28ch}
 /* contact */
 .cta{margin-top:clamp(170px,30vh,340px);position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(80px,12vh,140px) var(--pad) clamp(28px,4vh,48px);overflow:hidden}
 .cta>img{position:absolute;top:0;right:0;width:46%;height:100%;object-fit:cover;object-position:center;opacity:.95}
 .cta>*{position:relative}
-.cta h2{font-size:clamp(90px,17vw,330px);white-space:nowrap}
+.cta h2{font-size:clamp(70px,10vw,190px);white-space:nowrap}
 .cta h2 img{display:inline-block;width:.34em;height:.34em;vertical-align:top}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:clamp(40px,6vh,80px)}
-.way{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(150px,20vh,230px);padding:clamp(18px,2vw,30px);background:rgba(5,5,5,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--lineD);border-radius:2px;transition:background .35s,color .35s,border-color .35s}
-.way .th{font-size:clamp(40px,4.2vw,78px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.way{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(120px,15vh,170px);padding:clamp(18px,2vw,30px);background:rgba(5,5,5,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--lineD);border-radius:2px;transition:background .35s,color .35s,border-color .35s}
+.way .th{font-size:clamp(28px,2.4vw,44px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .way .th img{width:.42em;height:.42em;transition:transform .5s var(--out)}
 .way span:last-child{font-size:clamp(15px,1.15vw,19px);color:var(--mut);word-break:break-word}
 .way.main{background:var(--g);color:var(--k)}
@@ -186,11 +186,11 @@ a{color:inherit;text-decoration:none}
  .st figure img{max-height:70svh;width:auto;margin-left:auto}
  .slr .reel{width:min(calc(100vw - 2*var(--pad)),calc((100svh - 140px)*16/9));margin:0 auto}
  .sh{padding-top:0}
- .sh h2{font-size:min(11vw,17vh)}
+ .sh h2{font-size:min(7vw,11vh)}
  .ng b{font-size:min(8.2vw,15vh)}
  .ng{padding-top:min(7vh,70px)}
  .ir{padding:min(1.9vh,22px) 0}
- .ir .nm{font-size:min(3.4vw,5.4vh)}
+ .ir .nm{font-size:min(2.4vw,4vh)}
  .case{padding-top:0}
  .slc{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(28px,3.5vw,64px);align-items:center;padding-left:var(--pad);padding-right:var(--pad)}
  .slc .ct .ch,.slc .ct .fiche{padding-left:0;padding-right:0}
@@ -223,7 +223,7 @@ a{color:inherit;text-decoration:none}
  .inter .duo img{max-height:calc(100svh - 150px);width:100%;object-fit:cover}
  .mq{margin-top:min(9vh,90px)}
  .of{padding:min(1.8vh,22px) 0}
- .of .nm,.of .pr{font-size:min(4.4vw,7vh)}
+ .of .nm,.of .pr{font-size:min(2.6vw,4.6vh)}
  .off{padding-top:min(5vh,50px)}
  .how{padding-top:min(6vh,60px)}
  .cta{margin-top:0}
@@ -298,10 +298,7 @@ a{color:inherit;text-decoration:none}
  <span class="ld" id="ld"></span>
 </div></section>
 
-<section class="nums sl" id="chiffres">
- <div class="sh"><h2 class="th rv">Les chiffres <img src="a/star-o.svg" alt=""></h2><span class="c rv">Maison Baud, automne 2026</span></div>
- <div class="ng"><div class="rv"><b class="th">×1,9</b><span>de vues Facebook, sans publicité</span></div><div class="rv"><b class="th">+22 %</b><span>d’interactions Instagram et Facebook, sans publicité</span></div><div class="rv"><b class="th">+35 %</b><span>de partages de nos publications</span></div><div class="rv"><b class="th">3 → 9</b><span>réservations via la fiche Google</span></div><div class="rv"><b class="th">+51 %</b><span>de ventes de bons cadeaux en ligne</span></div><div class="rv"><b class="th">8,3 k</b><span>pages vues sur le nouveau site, en un mois</span></div></div>
-</section>
+
 
 <section class="sl sli"><div class="sh"><h2 class="th rv">Réalisations <img src="a/star-o.svg" alt=""></h2><span class="c th rv">07</span></div>
 <nav class="idx"><a href="#baud" class="ir"><span class="th n">01</span><span class="nm">Maison Baud</span><span class="sc">Hôtel-restaurant à Bonne</span><img src="i/baud-1.webp" width="1800" height="1329" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#tambe" class="ir"><span class="th n">02</span><span class="nm">També</span><span class="sc">Carrelage, mobilier, façonnage</span><img src="i/tambe-1.webp" width="2400" height="1600" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#maziclo" class="ir"><span class="th n">03</span><span class="nm">Maziclo</span><span class="sc">Marque de vêtements, Paris</span><img src="i/mz-camp.webp" width="2400" height="1603" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#suspended" class="ir"><span class="th n">04</span><span class="nm">Suspended by Breitling</span><span class="sc">Proposition d’expérience pour Breitling</span><img src="i/sp-1.webp" width="1914" height="1074" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#supernova" class="ir"><span class="th n">05</span><span class="nm">Supernova</span><span class="sc">Société de production de films</span><img src="i/sn-1.webp" width="1597" height="1063" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#kaiwo" class="ir"><span class="th n">06</span><span class="nm">Kaiwo Studio</span><span class="sc">Production et location de matériel audio</span><img src="i/kw-2.webp" width="1500" height="1001" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#hyracing" class="ir"><span class="th n">07</span><span class="nm">Hyracing</span><span class="sc">Écurie de voitures de collection</span><img src="i/hy-1.webp" width="1600" height="800" alt="" loading="lazy" decoding="async" class="thumb"></a></nav></section>
