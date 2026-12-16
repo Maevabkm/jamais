@@ -237,6 +237,33 @@ a{color:inherit;text-decoration:none}
 .slc .hero{padding:0 var(--pad);margin-top:clamp(28px,4vh,48px)}
 .slc .hero .t{width:100%;aspect-ratio:var(--r)}
 .slc .hero img,.slc .hero video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* navigation : sommaire et rail */
+.br{display:flex;gap:10px;align-items:center}
+.som{font:400 14px/1 Ubuntu;color:var(--g);background:rgba(5,5,5,.55);border:1px solid rgba(233,233,236,.35);border-radius:99px;padding:.72em 1.2em;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,color .3s,border-color .3s}
+.som:hover{background:var(--g);color:var(--k);border-color:var(--g)}
+.rail{position:fixed;right:clamp(10px,1.2vw,22px);top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:9px;mix-blend-mode:difference}
+.rail a{position:relative;display:block;width:22px;height:12px}
+.rail a i{position:absolute;right:0;top:5px;width:10px;height:2px;background:#E9E9EC;opacity:.45;transition:width .35s var(--out),opacity .3s,background .3s}
+.rail a:hover i{opacity:1;width:22px}
+.rail a.on i{width:22px;opacity:1;background:#FF6A1F}
+.rail a span{position:absolute;right:32px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font:400 13px/1 Ubuntu;color:#E9E9EC;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--out)}
+.rail a:hover span{opacity:1;transform:translate(0,-50%)}
+.menu{position:fixed;inset:0;z-index:80;background:rgba(5,5,5,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:max(20px,env(safe-area-inset-top)) var(--pad) 24px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.on{opacity:1;visibility:visible}
+.mh{display:flex;justify-content:space-between;align-items:center;padding-bottom:clamp(14px,2.4vh,28px);border-bottom:1px solid var(--lineD)}
+.mh .th{font-size:clamp(34px,3.4vw,58px)}
+.mb{display:flex;gap:10px;align-items:center}
+.mh .mb .pill{background:var(--o);color:var(--k)}
+.mh button{font:400 14px/1 Ubuntu;color:var(--g);background:none;border:1px solid rgba(233,233,236,.35);border-radius:99px;padding:.72em 1.2em;cursor:pointer}
+.menu ol{list-style:none;margin:0;padding:clamp(8px,2vh,24px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,96px);overflow:auto;align-content:start;grid-template-rows:repeat(7,auto);grid-auto-flow:column}
+.menu li a{display:grid;grid-template-columns:clamp(34px,3.2vw,56px) 1fr auto;align-items:baseline;gap:12px;padding:clamp(10px,1.7vh,18px) 0;border-bottom:1px solid var(--lineD);color:var(--g);transition:color .25s}
+.menu li a b{font:400 clamp(14px,1.1vw,17px)/1 Thunder,sans-serif;color:var(--mut)}
+.menu li a span{font-weight:300;font-size:clamp(20px,1.9vw,32px);letter-spacing:-.015em}
+.menu li a em{font-style:normal;color:var(--mut);font-size:clamp(12px,.9vw,15px);text-align:right}
+.menu li a:hover,.menu li a.on{color:var(--o)}
+.menu li a.on b{color:var(--o)}
+@media (max-width:899px),(orientation:portrait){.rail{display:none}.menu ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.menu li a em{display:none}.mh{gap:12px}.mh .th{font-size:26px}.mh .mb .pill,.mh button{font-size:13px;padding:.68em .95em}.br .pill{display:none}}
 /* mobile */
 @media (max-width:760px){
  :root{--sp:clamp(28px,5vh,52px)}
@@ -278,10 +305,13 @@ a{color:inherit;text-decoration:none}
 <div class="prog" aria-hidden="true"><i id="pg"></i></div>
 <header class="bar" id="bar">
  <a href="#top" aria-label="JAMAIS"><img class="lg" src="a/word-w.svg" alt="JAMAIS" width="55" height="22"></a>
- <a class="pill" href="https://calendly.com/maeva-berg-jamais-agency/30min" target="_blank" rel="noopener">Prendre rendez-vous <img src="a/star-o.svg" alt=""></a>
+ <div class="br"><button class="som" id="som" type="button" aria-expanded="false" aria-controls="menu">Sommaire</button>
+ <a class="pill" href="https://calendly.com/maeva-berg-jamais-agency/30min" target="_blank" rel="noopener">Prendre rendez-vous <img src="a/star-o.svg" alt=""></a></div>
 </header>
+<nav class="rail" id="rail" aria-label="Chapitres"></nav>
+<div class="menu" id="menu" aria-hidden="true"><div class="mh"><span class="th">Sommaire</span><div class="mb"><a class="pill" href="https://calendly.com/maeva-berg-jamais-agency/30min" target="_blank" rel="noopener">Prendre rendez-vous</a><button type="button" id="mx">Fermer</button></div></div><ol id="ml"></ol></div>
 
-<section class="hero0 sl" id="top">
+<section class="hero0 sl" id="top" data-ch="Accueil">
  <img class="wm" src="a/word-w.svg" alt="JAMAIS" width="4954" height="1986">
  <div class="ft"><span>Agence de marque</span><span>Haute-Savoie et Suisse romande</span></div>
 </section>
@@ -291,7 +321,7 @@ a{color:inherit;text-decoration:none}
  <figure class="rv"><img src="i/j-glace.webp" width="1040" height="1000" alt="JAMAIS" loading="lazy" decoding="async"></figure>
 </section>
 
-<section class="sl slr"><div class="reel" id="reel" role="button" tabindex="0" aria-label="Lire le showreel">
+<section class="sl slr" id="showreel" data-ch="Showreel"><div class="reel" id="reel" role="button" tabindex="0" aria-label="Lire le showreel">
  <img src="i/reel-poster.webp" width="1600" height="900" alt="JAMAIS" loading="lazy" decoding="async">
  <span class="cap th">Showreel</span>
  <span class="pl"><i></i>Voir avec le son</span>
@@ -300,11 +330,11 @@ a{color:inherit;text-decoration:none}
 
 
 
-<section class="sl sli"><div class="sh"><h2 class="th rv">Réalisations <img src="a/star-o.svg" alt=""></h2><span class="c th rv">07</span></div>
+<section class="sl sli" id="realisations" data-ch="Réalisations"><div class="sh"><h2 class="th rv">Réalisations <img src="a/star-o.svg" alt=""></h2><span class="c th rv">07</span></div>
 <nav class="idx"><a href="#baud" class="ir"><span class="th n">01</span><span class="nm">Maison Baud</span><span class="sc">Hôtel-restaurant à Bonne</span><img src="i/baud-1.webp" width="1800" height="1329" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#tambe" class="ir"><span class="th n">02</span><span class="nm">També</span><span class="sc">Carrelage, mobilier, façonnage</span><img src="i/tambe-1.webp" width="2400" height="1600" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#maziclo" class="ir"><span class="th n">03</span><span class="nm">Maziclo</span><span class="sc">Marque de vêtements, Paris</span><img src="i/mz-camp.webp" width="2400" height="1603" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#suspended" class="ir"><span class="th n">04</span><span class="nm">Suspended by Breitling</span><span class="sc">Proposition d’expérience pour Breitling</span><img src="i/sp-1.webp" width="1914" height="1074" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#supernova" class="ir"><span class="th n">05</span><span class="nm">Supernova</span><span class="sc">Société de production de films</span><img src="i/sn-1.webp" width="1597" height="1063" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#kaiwo" class="ir"><span class="th n">06</span><span class="nm">Kaiwo Studio</span><span class="sc">Production et location de matériel audio</span><img src="i/kw-2.webp" width="1500" height="1001" alt="" loading="lazy" decoding="async" class="thumb"></a><a href="#hyracing" class="ir"><span class="th n">07</span><span class="nm">Hyracing</span><span class="sc">Écurie de voitures de collection</span><img src="i/hy-1.webp" width="1600" height="800" alt="" loading="lazy" decoding="async" class="thumb"></a></nav></section>
 
 
-<article class="case" id="baud">
+<article class="case" id="baud" data-ch="Maison Baud" data-sub="Hôtel-restaurant à Bonne">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -321,7 +351,7 @@ a{color:inherit;text-decoration:none}
  </div>
  <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3596" data-z><img src="i/baud-2.webp" width="2000" height="1471" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.8950" data-z><img src="i/baud-door.webp" width="827" height="924" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.6736" data-z><img src="i/baud-11.webp" width="1300" height="1930" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.3605" data-z><img src="i/baud-3.webp" width="1600" height="1176" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3605" data-z><img src="i/baud-4.webp" width="1600" height="1176" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0870" data-z><img src="i/baud-5.webp" width="1800" height="1656" alt="Maison Baud" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3503" data-z><img src="i/baud-8.webp" width="1800" height="1333" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.2145" data-z><img src="i/baud-9.webp" width="1008" height="830" alt="Maison Baud" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.0000" data-z><img src="i/baud-6.webp" width="1254" height="1254" alt="Maison Baud" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/baud-7.webp" width="1254" height="1254" alt="Maison Baud" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
-<article class="case" id="tambe">
+<article class="case" id="tambe" data-ch="També" data-sub="Carrelage, mobilier, façonnage">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -338,7 +368,7 @@ a{color:inherit;text-decoration:none}
  </div>
  <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.3333" data-z><img src="i/tambe-2.webp" width="1400" height="1050" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5484" data-z><img src="i/tb-pat.webp" width="2400" height="1550" alt="També" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.2262" data-z><img src="i/tambe-3.webp" width="2000" height="1631" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3333" data-z><img src="i/tambe-4.webp" width="2000" height="1500" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7071" data-z><img src="i/tambe-shop.webp" width="990" height="1400" alt="També" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7769" data-z><img src="i/tambe-6.webp" width="1800" height="1013" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.3636" data-z><img src="i/tambe-8.webp" width="1800" height="1320" alt="També" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.5004" data-z><img src="i/tambe-7.webp" width="2000" height="1333" alt="També" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5000" data-z><img src="i/tambe-9.webp" width="2400" height="1600" alt="També" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
-<article class="case" id="maziclo">
+<article class="case" id="maziclo" data-ch="Maziclo" data-sub="Marque de vêtements, Paris">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -369,7 +399,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 
-<article class="case" id="suspended">
+<article class="case" id="suspended" data-ch="Suspended by Breitling" data-sub="Proposition d’expérience pour Breitling">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -386,7 +416,7 @@ a{color:inherit;text-decoration:none}
  </div>
  <div class="seq"><div class="b full sl rv"><figure class="t v a" style="--r:1.7778"><video data-src="m/sp-film-0.mp4,m/sp-film-1.mp4" poster="i/sp-film-p.webp" muted loop playsinline preload="none" aria-label="Suspended by Breitling"></video><span class="snd">Son</span></figure></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7778" data-z><img src="i/sp-2.webp" width="1920" height="1080" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7884" data-z><img src="i/sp-bed.webp" width="2400" height="1342" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.7791" data-z><img src="i/sp-map.webp" width="2400" height="1349" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7647" data-z><img src="i/sp-inv.webp" width="1920" height="1088" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.8508" data-z><img src="i/sp-fin.webp" width="1528" height="1796" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7778" data-z><img src="i/sp-3.webp" width="1600" height="900" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.7825" data-z><img src="i/sp-flower.webp" width="2000" height="1122" alt="Suspended by Breitling" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
-<article class="case" id="supernova">
+<article class="case" id="supernova" data-ch="Supernova" data-sub="Société de production de films">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -403,7 +433,7 @@ a{color:inherit;text-decoration:none}
  </div>
  <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.7582" data-z><img src="i/sn-2.webp" width="1992" height="1133" alt="Supernova" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.6736" data-z><img src="i/sn-3.webp" width="2000" height="1195" alt="Supernova" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
-<article class="case" id="kaiwo">
+<article class="case" id="kaiwo" data-ch="Kaiwo Studio" data-sub="Production et location de matériel audio">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -420,7 +450,7 @@ a{color:inherit;text-decoration:none}
  </div>
  <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r1.mp4" poster="i/kw-r1-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r2.mp4" poster="i/kw-r2-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure><figure class="t v" style="--r:0.5625"><video data-src="m/kw-r3.mp4" poster="i/kw-r3-p.webp" muted loop playsinline preload="none" aria-label="Kaiwo Studio"></video></figure></div></div><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:0.8000" data-z><img src="i/kw-1.webp" width="1080" height="1350" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:0.7500" data-z><img src="i/kw-speed.webp" width="1200" height="1600" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.4985" data-z><img src="i/kw-2.webp" width="1500" height="1001" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.7773" data-z><img src="i/kw-sono.webp" width="1500" height="844" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.5000" data-z><img src="i/kw-hand.webp" width="1500" height="1000" alt="Kaiwo Studio" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
-<article class="case" id="hyracing">
+<article class="case" id="hyracing" data-ch="Hyracing" data-sub="Écurie de voitures de collection">
  <div class="slc sl">
  <div class="ct">
  <header class="ch rv">
@@ -438,7 +468,7 @@ a{color:inherit;text-decoration:none}
  <div class="seq"><div class="b pl sl rv"><div class="pr"><figure class="t" style="--r:1.6296" data-z><img src="i/hy-ad.webp" width="1760" height="1080" alt="Hyracing" loading="lazy" decoding="async"></figure></div><div class="pr"><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il1.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il2.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il3.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure><figure class="t" style="--r:1.0000" data-z><img src="i/hy-il4.webp" width="1000" height="1000" alt="Hyracing" loading="lazy" decoding="async"></figure></div></div></div>
 </article>
 
-<section class="sl slo"><div class="sh" id="offres"><h2 class="th rv">Ce que ça coûte <img src="a/star-o.svg" alt=""></h2></div>
+<section class="sl slo" data-ch="Ce que ça coûte"><div class="sh" id="offres"><h2 class="th rv">Ce que ça coûte <img src="a/star-o.svg" alt=""></h2></div>
 <div class="off">
  <div class="rv">
   <h4>Chaque mois</h4>
@@ -457,7 +487,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <p class="ht">Prix hors taxes.</p></section>
 
-<section class="sl"><div class="sh"><h2 class="th rv">Comment on travaille <img src="a/star-o.svg" alt=""></h2></div>
+<section class="sl" id="methode" data-ch="Comment on travaille"><div class="sh"><h2 class="th rv">Comment on travaille <img src="a/star-o.svg" alt=""></h2></div>
 <div class="how">
  <div class="rv"><span class="th">01</span><b>On fait connaissance</b><p>Trente minutes pour comprendre votre entreprise et ce qui bloque.</p></div>
  <div class="rv"><span class="th">02</span><b>On vous propose</b><p>Une recommandation claire, un prix fixe, un calendrier.</p></div>
@@ -465,7 +495,7 @@ a{color:inherit;text-decoration:none}
  <div class="rv"><span class="th">04</span><b>On vous livre tout</b><p>Fichiers, accès et règles d’usage. Votre marque vous appartient.</p></div>
 </div></section>
 
-<section class="cta sl" id="contact">
+<section class="cta sl" id="contact" data-ch="Contact">
  <img src="i/j-star.webp" width="1150" height="1650" alt="JAMAIS" loading="lazy" decoding="async">
  <h2 class="th rv">Parlons-en <img src="a/star-o.svg" alt=""></h2>
  <div>
@@ -483,7 +513,7 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
 var bar=document.getElementById('bar'),ly=0;
-var pg=document.getElementById('pg');function onS(){var y=scrollY;pg.style.transform='scaleX('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';bar.classList.toggle('sol',y>innerHeight*.6);bar.classList.toggle('hid',y>ly&&y>innerHeight);ly=y}
+var pg=document.getElementById('pg');function onS(){var y=scrollY;pg.style.transform='scaleX('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';bar.classList.toggle('sol',y>innerHeight*.6);ly=y}
 addEventListener('scroll',onS,{passive:true});onS();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv,.t').forEach(function(el){io.observe(el)});
@@ -495,8 +525,19 @@ document.querySelectorAll('video[data-src]').forEach(function(v){vo.observe(v)})
 /* planches justifiées */
 function lay(){var slide=matchMedia('(min-width:900px) and (orientation:landscape)').matches;[].forEach.call(document.querySelectorAll('.b.pl'),function(pl){var cs=getComputedStyle(pl),g=parseFloat(cs.rowGap)||0,W=pl.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=slide?innerHeight-150:1e9,rows=[].slice.call(pl.querySelectorAll('.pr')),hs=[],sum=0;rows.forEach(function(r){var f=[].slice.call(r.children),sr=0;f.forEach(function(x){sr+=parseFloat(x.style.getPropertyValue('--r'))});var h=(W-g*(f.length-1))/sr;hs.push(h);sum+=h});var k=Math.min(1,(H-g*(rows.length-1))/sum);rows.forEach(function(r,i){[].forEach.call(r.children,function(x){var h=hs[i]*k;x.style.height=h+'px';x.style.width=h*parseFloat(x.style.getPropertyValue('--r'))+'px'})})})}
 lay();addEventListener('resize',lay);
+/* sommaire et rail */
+var chs=[].slice.call(document.querySelectorAll('[data-ch]')),rail=document.getElementById('rail'),ml=document.getElementById('ml'),menu=document.getElementById('menu'),som=document.getElementById('som');
+chs.forEach(function(c,i){if(!c.id)c.id='ch'+i;var a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<i></i><span>'+c.dataset.ch+'</span>';a.setAttribute('aria-label',c.dataset.ch);rail.appendChild(a);var li=document.createElement('li');li.innerHTML='<a href="#'+c.id+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+c.dataset.ch+'</span><em>'+(c.dataset.sub||'')+'</em></a>';ml.appendChild(li)});
+function go(e){var h=this.getAttribute('href');if(!h||h[0]!=='#')return;var el=document.getElementById(h.slice(1));if(!el)return;e.preventDefault();closeM();el.scrollIntoView({behavior:'smooth'})}
+[].forEach.call(document.querySelectorAll('#rail a,#ml a'),function(a){a.addEventListener('click',go)});
+function openM(){menu.classList.add('on');menu.setAttribute('aria-hidden','false');som.setAttribute('aria-expanded','true')}
+function closeM(){menu.classList.remove('on');menu.setAttribute('aria-hidden','true');som.setAttribute('aria-expanded','false')}
+som.addEventListener('click',openM);document.getElementById('mx').addEventListener('click',closeM);
+addEventListener('keydown',function(e){if(e.key==='Escape')closeM();else if((e.key==='m'||e.key==='M')&&!e.metaKey&&!e.ctrlKey)menu.classList.contains('on')?closeM():openM()});
+function cur(){var y=innerHeight*.45,k=0;chs.forEach(function(c,i){if(c.getBoundingClientRect().top<=y)k=i});[].forEach.call(rail.children,function(a,i){a.classList.toggle('on',i===k)});[].forEach.call(ml.querySelectorAll('a'),function(a,i){a.classList.toggle('on',i===k)})}
+addEventListener('scroll',cur,{passive:true});cur();
 /* navigation slide par slide */
-addEventListener('keydown',function(e){if(document.getElementById('zm').classList.contains('on'))return;var k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;if(!d)return;e.preventDefault();var s=[].slice.call(document.querySelectorAll('.sl')),y=scrollY,i;if(d>0){for(i=0;i<s.length;i++){if(s[i].getBoundingClientRect().top>8){break}}}else{for(i=s.length-1;i>=0;i--){if(s[i].getBoundingClientRect().top<-8)break}}if(s[i])s[i].scrollIntoView({behavior:'smooth'})});
+addEventListener('keydown',function(e){if(document.getElementById('zm').classList.contains('on')||document.getElementById('menu').classList.contains('on'))return;var k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;if(!d)return;e.preventDefault();var s=[].slice.call(document.querySelectorAll('.sl')),y=scrollY,i;if(d>0){for(i=0;i<s.length;i++){if(s[i].getBoundingClientRect().top>8){break}}}else{for(i=s.length-1;i>=0;i--){if(s[i].getBoundingClientRect().top<-8)break}}if(s[i])s[i].scrollIntoView({behavior:'smooth'})});
 /* zoom */
 var zm=document.getElementById('zm'),zi=zm.querySelector('img');
 document.addEventListener('click',function(e){var f=e.target.closest('[data-z]');if(!f)return;var i=f.querySelector('img');zi.src=i.currentSrc||i.src;zm.classList.add('on');zm.setAttribute('aria-hidden','false')});
